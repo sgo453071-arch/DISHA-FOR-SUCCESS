@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Disha For Success</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-input:focus {
+      border-color: var(--brand-blue);
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-dot"></div>
+        <span>Disha For Success</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="chatbot.html">Doubt Solver</a></li>
+        <li><a href="paths.html">Learning Paths</a></li>
+        <li><a href="quiz.html">Quiz Gen</a></li>
+        <li><a href="summarizer.html">Summarizer</a></li>
+        <li><a href="flashcards.html">Flashcards</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li class="active"><a href="contact.html">Contact</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-blue-light); color: var(--brand-blue); border-radius: 20px;" id="top-xp">450 XP</span>
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-red-light); color: var(--brand-red); border-radius: 20px;" id="top-streak">3 Day Streak</span>
+        <button class="hamburger" id="hamburger-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-nav" id="mobile-dropdown">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="chatbot.html">Doubt Solver</a>
+    <a href="paths.html">Learning Paths</a>
+    <a href="quiz.html">Quiz Gen</a>
+    <a href="summarizer.html">Summarizer</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="collaboration.html">Collaboration</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main class="section-padding">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Contact Our Team</h2>
+        <p>Have questions about integrating Academix in your classroom or school project? Send us a message directly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Sidebar Info -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="product-card beige-card">
+            <h4 style="font-weight: 700;">Support Channels</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">For urgent bugs or interface issues, reach out to help@academix.ai.</p>
+          </div>
+          <div class="product-card">
+            <h4 style="font-weight: 700;">Open Source</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">Explore active project repositories and core modules on our community git board.</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="interactive-panel" style="background-color: white;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 20px;">Send a Direct Message</h3>
+          
+          <div class="form-group">
+            <label for="name-val">Full Name</label>
+            <input type="text" id="name-val" class="form-input" placeholder="e.g. Alex Bennet">
+          </div>
+
+          <div class="form-group">
+            <label for="email-val">Email Address</label>
+            <input type="email" id="email-val" class="form-input" placeholder="e.g. alex@university.edu">
+          </div>
+
+          <div class="form-group">
+            <label for="msg-val">Message Content</label>
+            <textarea id="msg-val" class="form-input" style="height: 120px; resize: vertical;" placeholder="Type message..."></textarea>
+          </div>
+
+          <button class="btn btn-blue" style="width: 100%;" onclick="submitContact()">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">Disha For Success</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Empowering students worldwide with highly personalized, AI-driven study tools and collaborative learning pathways.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Core Tools</h4>
+        <ul>
+          <li><a href="chatbot.html">AI Doubt Solver</a></li>
+          <li><a href="paths.html">Learning Paths</a></li>
+          <li><a href="quiz.html">AI Quiz Generator</a></li>
+          <li><a href="summarizer.html">Note Summarizer</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="features.html">All Features</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Disha For Success. Built for the modern student.</span>
+      <span>Privacy Policy • Terms of Service</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function submitContact() {
+      const name = document.getElementById('name-val').value.trim();
+      const email = document.getElementById('email-val').value.trim();
+      const msg = document.getElementById('msg-val').value.trim();
+
+      if(!name || !email || !msg) {
+        alert("Please fill out all contact fields!");
+        return;
+      }
+
+      alert("Thank you! Your inquiry was sent successfully.");
+      document.getElementById('name-val').value = '';
+      document.getElementById('email-val').value = '';
+      document.getElementById('msg-val').value = '';
+      
+      triggerConfetti();
+    }
+  </script>
+</body>
+</html>

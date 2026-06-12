@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note Summarizer - Disha For Success</title>
+  <style>
+    .summarizer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .notes-input-area {
+      background-color: white;
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .text-box {
+      width: 100%;
+      height: 220px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .text-box:focus {
+      border-color: var(--brand-blue);
+    }
+    .result-area {
+      background-color: white;
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .keyword-bubble {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 800px) {
+      .summarizer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="/assets/style-CkRVIjTt.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-dot"></div>
+        <span>Disha For Success</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="chatbot.html">Doubt Solver</a></li>
+        <li><a href="paths.html">Learning Paths</a></li>
+        <li><a href="quiz.html">Quiz Gen</a></li>
+        <li class="active"><a href="summarizer.html">Summarizer</a></li>
+        <li><a href="flashcards.html">Flashcards</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-blue-light); color: var(--brand-blue); border-radius: 20px;" id="top-xp">450 XP</span>
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-red-light); color: var(--brand-red); border-radius: 20px;" id="top-streak">3 Day Streak</span>
+        <button class="hamburger" id="hamburger-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-nav" id="mobile-dropdown">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="chatbot.html">Doubt Solver</a>
+    <a href="paths.html">Learning Paths</a>
+    <a href="quiz.html">Quiz Gen</a>
+    <a href="summarizer.html">Summarizer</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="collaboration.html">Collaboration</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <!-- Marketing Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">Lecture & Note Summarizer</h1>
+        <p class="hero-subtitle">Turn hours of raw lecture transcripts or reading material into clear summaries, core bullet takeaways, and key terms in seconds.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace Section -->
+    <section class="section-padding" style="background-color: var(--bg-slate); border-top: 1px solid var(--border-color);">
+      <div class="section-container">
+        <div class="summarizer-grid">
+          <!-- Inputs -->
+          <div class="notes-input-area">
+            <h3 style="font-size: 1.1rem; font-weight: 700;">Paste Study Material</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Copy paragraphs or class notes to summarize.</p>
+            
+            <textarea class="text-box" id="raw-notes" placeholder="Paste text here... (or click load template below)"></textarea>
+            
+            <button class="btn btn-beige" style="font-size: 0.8rem;" onclick="loadTemplate()">Load Demo Notes</button>
+            <button class="btn btn-blue" onclick="processSummary()">Summarize with AI</button>
+          </div>
+
+          <!-- Outputs -->
+          <div class="result-area">
+            <h3 style="font-size: 1.1rem; font-weight: 700;">Extracted Insights</h3>
+            
+            <div id="summarizer-empty" style="text-align: center; color: var(--text-muted); padding: 48px 0;">
+              <div style="font-size: 2.5rem; margin-bottom: 12px; opacity: 0.5;">📄</div>
+              <p>Add notes on the left and trigger analysis to review insights.</p>
+            </div>
+
+            <div id="summarizer-results-panel" style="display: none;">
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Executive Summary</h4>
+                <p style="font-size: 0.9rem;" id="out-summary">Summary text...</p>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 16px 0;">
+
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Bullet Takeaways</h4>
+                <ul style="padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px;" id="out-bullets">
+                  <!-- Bullet items -->
+                </ul>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 16px 0;">
+
+              <div>
+                <h4 style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">Key Vocabulary</h4>
+                <div id="out-terms">
+                  <!-- Badges -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">Disha For Success</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Empowering students worldwide with highly personalized, AI-driven study tools and collaborative learning pathways.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Core Tools</h4>
+        <ul>
+          <li><a href="chatbot.html">AI Doubt Solver</a></li>
+          <li><a href="paths.html">Learning Paths</a></li>
+          <li><a href="quiz.html">AI Quiz Generator</a></li>
+          <li><a href="summarizer.html">Note Summarizer</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="features.html">All Features</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Disha For Success. Built for the modern student.</span>
+      <span>Privacy Policy • Terms of Service</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function loadTemplate() {
+      document.getElementById('raw-notes').value = "Photosynthesis is a critical process utilized by plants, algae, and certain bacteria to synthesize organic molecules (glucose) using solar energy. During this process, carbon dioxide (CO2) and water (H2O) are chemically converted using chlorophyll molecules located within the chloroplast structures. The reaction is divided into the light-dependent reactions (which split water and release oxygen molecules) and the light-independent Calvin Cycle (which fixes carbon dioxide into sugar).";
+    }
+
+    function processSummary() {
+      const input = document.getElementById('raw-notes').value.trim();
+      if(!input) return;
+
+      document.getElementById('summarizer-empty').style.display = 'none';
+      const results = document.getElementById('summarizer-results-panel');
+      results.style.display = 'block';
+
+      // Load mock items
+      document.getElementById('out-summary').textContent = "Photosynthesis chemically converts light, water, and CO2 into chemical glucose energy, taking place in two stages inside chloroplasts.";
+      
+      const bullets = document.getElementById('out-bullets');
+      bullets.innerHTML = `
+        <li>Light-dependent phase splits water to release oxygen.</li>
+        <li>Light-independent Calvin Cycle synthesizes carbon dioxide into glucose.</li>
+        <li>Chlorophyll inside chloroplasts captures the solar waves.</li>
+      `;
+
+      const terms = document.getElementById('out-terms');
+      terms.innerHTML = `
+        <span class="keyword-bubble">Chloroplast</span>
+        <span class="keyword-bubble">Calvin Cycle</span>
+        <span class="keyword-bubble">Chlorophyll</span>
+        <span class="keyword-bubble">Glucose</span>
+      `;
+
+      // Award XP
+      const stats = getStudentStats();
+      updateStudentStats({ xp: stats.xp + 40 });
+      triggerConfetti();
+    }
+  </script>
+</body>
+</html>

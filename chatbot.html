@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Doubt Solver - Disha For Success</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .chat-container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      height: 480px;
+    }
+    .chat-history {
+      background-color: var(--bg-pure);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-history-item {
+      padding: 8px 12px;
+      background-color: var(--bg-slate);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+    }
+    .chat-history-item:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+    .chat-box {
+      background-color: var(--bg-pure);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .chat-message {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .chat-message.user {
+      align-self: flex-end;
+      background-color: var(--brand-blue);
+      color: white;
+    }
+    .chat-message.ai {
+      align-self: flex-start;
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .chat-bar {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .chat-input:focus {
+      border-color: var(--brand-blue);
+    }
+    @media (max-width: 768px) {
+      .chat-container {
+        grid-template-columns: 1fr;
+      }
+      .chat-history {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-dot"></div>
+        <span>Disha For Success</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li class="active"><a href="chatbot.html">Doubt Solver</a></li>
+        <li><a href="paths.html">Learning Paths</a></li>
+        <li><a href="quiz.html">Quiz Gen</a></li>
+        <li><a href="summarizer.html">Summarizer</a></li>
+        <li><a href="flashcards.html">Flashcards</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-blue-light); color: var(--brand-blue); border-radius: 20px;" id="top-xp">450 XP</span>
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-red-light); color: var(--brand-red); border-radius: 20px;" id="top-streak">3 Day Streak</span>
+        <button class="hamburger" id="hamburger-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-nav" id="mobile-dropdown">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="chatbot.html">Doubt Solver</a>
+    <a href="paths.html">Learning Paths</a>
+    <a href="quiz.html">Quiz Gen</a>
+    <a href="summarizer.html">Summarizer</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="collaboration.html">Collaboration</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <!-- Marketing Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">AI Doubt-Solving Chatbot</h1>
+        <p class="hero-subtitle">Never get stuck on homework again. Paste a question, write out an equation, or explore complex terms. Receive instant step-by-step guidance.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace Section -->
+    <section class="section-padding" style="background-color: var(--bg-slate); border-top: 1px solid var(--border-color);">
+      <div class="section-container">
+        <div class="interactive-panel">
+          <div class="chat-container">
+            <!-- Sidebar History / Prompts -->
+            <div class="chat-history">
+              <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Doubt History</h4>
+              <div class="chat-history-item" onclick="loadQuery('Explain Binary Search')">Explain Binary Search</div>
+              <div class="chat-history-item" onclick="loadQuery('How does cellular respiration produce ATP?')">Cellular Respiration ATP</div>
+              <div class="chat-history-item" onclick="loadQuery('Solve equation: 2x + 10 = 20')">Solve 2x + 10 = 20</div>
+              
+              <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;">Suggested Prompts</h4>
+              <div class="chat-history-item" onclick="loadQuery('Explain photosythesis in simple terms')">Photosynthesis Basics</div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-box">
+              <div class="chat-messages" id="messages-container">
+                <div class="chat-message ai">
+                  👋 Hello! Type any academic concept, formula, or code question below, and I'll break it down for you step-by-step.
+                </div>
+              </div>
+              <div class="chat-bar">
+                <input type="text" class="chat-input" id="message-input" placeholder="Type your academic query (e.g. How does recursion work?)...">
+                <button class="btn btn-blue" id="btn-submit">Ask AI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">Disha For Success</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Empowering students worldwide with highly personalized, AI-driven study tools and collaborative learning pathways.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Core Tools</h4>
+        <ul>
+          <li><a href="chatbot.html">AI Doubt Solver</a></li>
+          <li><a href="paths.html">Learning Paths</a></li>
+          <li><a href="quiz.html">AI Quiz Generator</a></li>
+          <li><a href="summarizer.html">Note Summarizer</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="features.html">All Features</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Disha For Success. Built for the modern student.</span>
+      <span>Privacy Policy • Terms of Service</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const messages = document.getElementById('messages-container');
+    const input = document.getElementById('message-input');
+    const submit = document.getElementById('btn-submit');
+
+    const MOCK_REPLIES = {
+      "default": "That's a great question. Let's solve this: identify the primary rules, write out the step-by-step equations, and verify edge cases. Let me know if you'd like a specific code snippet or science explanation!",
+      "binary search": "Binary Search finds elements in a sorted array by dividing intervals in half. \n- Time Complexity: O(log N)\n- Space Complexity: O(1)\nExample loop:\n<code>while(low <= high) { ... }</code>",
+      "atp": "Adenosine Triphosphate (ATP) is produced via glycolysis, the Krebs Cycle, and the Electron Transport Chain in the cell's mitochondria.",
+      "solve": "To solve: 2x + 10 = 20\n1. Subtract 10: 2x = 10\n2. Divide by 2: x = 5",
+      "photosynthesis": "Photosynthesis is: \n6CO₂ + 6H₂O + Light ➔ C₆H₁₂O₆ + 6O₂\nIt occurs in chloroplasts, releasing oxygen from water molecules."
+    };
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.className = `chat-message ${sender}`;
+      msg.innerHTML = text.replace(/\n/g, '<br>');
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function sendQuery() {
+      const val = input.value.trim();
+      if(!val) return;
+
+      addMessage(val, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        let key = 'default';
+        const q = val.toLowerCase();
+        for (let k in MOCK_REPLIES) {
+          if (q.includes(k)) {
+            key = k;
+            break;
+          }
+        }
+        addMessage(MOCK_REPLIES[key], 'ai');
+        
+        // Award XP
+        const stats = getStudentStats();
+        updateStudentStats({ xp: stats.xp + 15 });
+      }, 800);
+    }
+
+    submit.addEventListener('click', sendQuery);
+    input.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') sendQuery();
+    });
+
+    function loadQuery(txt) {
+      input.value = txt;
+      sendQuery();
+    }
+  </script>
+</body>
+</html>

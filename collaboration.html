@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Collaboration - Disha For Success</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .collab-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr 300px;
+      gap: 24px;
+      height: 480px;
+    }
+    .collab-left, .collab-right {
+      background-color: white;
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .whiteboard-space {
+      background-color: white;
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .whiteboard-bar {
+      padding: 10px 16px;
+      background-color: var(--bg-slate);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .canvas-el {
+      flex: 1;
+      cursor: crosshair;
+    }
+    .peer-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 0.85rem;
+    }
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+    }
+    .timer-card {
+      background-color: var(--brand-blue-light);
+      border: 1px solid #DBEAFE;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .timer-text {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+    @media (max-width: 900px) {
+      .collab-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .collab-left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-dot"></div>
+        <span>Disha For Success</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="chatbot.html">Doubt Solver</a></li>
+        <li><a href="paths.html">Learning Paths</a></li>
+        <li><a href="quiz.html">Quiz Gen</a></li>
+        <li><a href="summarizer.html">Summarizer</a></li>
+        <li><a href="flashcards.html">Flashcards</a></li>
+        <li class="active"><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-blue-light); color: var(--brand-blue); border-radius: 20px;" id="top-xp">450 XP</span>
+        <span style="font-size: 0.85rem; font-weight: 600; padding: 4px 10px; background-color: var(--brand-red-light); color: var(--brand-red); border-radius: 20px;" id="top-streak">3 Day Streak</span>
+        <button class="hamburger" id="hamburger-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="mobile-nav" id="mobile-dropdown">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="features.html">Features</a>
+    <a href="chatbot.html">Doubt Solver</a>
+    <a href="paths.html">Learning Paths</a>
+    <a href="quiz.html">Quiz Gen</a>
+    <a href="summarizer.html">Summarizer</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="collaboration.html">Collaboration</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main>
+    <!-- Marketing Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">Study Rooms & Collaboration</h1>
+        <p class="hero-subtitle">Study together with friends. Draw diagrams on a shared sketch board, review equations, and keep focused using study timers.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace Section -->
+    <section class="section-padding" style="background-color: var(--bg-slate); border-top: 1px solid var(--border-color);">
+      <div class="section-container">
+        <div class="interactive-panel">
+          <div class="collab-grid">
+            
+            <!-- Left Peer list -->
+            <div class="collab-left">
+              <h4 style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">Active Members</h4>
+              <div class="peer-indicator"><span class="dot-green"></span><span>Alex (You)</span></div>
+              <div class="peer-indicator"><span class="dot-green"></span><span>Clara Chen</span></div>
+              <div class="peer-indicator"><span class="dot-green"></span><span>Liam Carter</span></div>
+            </div>
+
+            <!-- Whiteboard Drawing Panel -->
+            <div class="whiteboard-space">
+              <div class="whiteboard-bar">
+                <span style="font-size: 0.85rem; font-weight: 600;">Whiteboard Canvas</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <input type="color" id="draw-c" value="#2563EB" style="border: none; cursor: pointer; width: 24px; height: 24px; background: none;">
+                  <button class="btn btn-beige" style="padding: 4px 10px; font-size: 0.75rem;" onclick="wipeWb()">Clear</button>
+                </div>
+              </div>
+              <canvas class="canvas-el" id="wb-el"></canvas>
+            </div>
+
+            <!-- Right Timer & Chat Panel -->
+            <div class="collab-right" style="justify-content: space-between;">
+              <div>
+                <div class="timer-card">
+                  <div class="timer-text" id="pomodoro-time">25:00</div>
+                  <button class="btn btn-blue" style="padding: 4px 12px; font-size: 0.75rem; margin-top: 6px;" onclick="runPomo()">Start Timer</button>
+                </div>
+
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Study Chat</h4>
+                <div id="collab-chat-box" style="border: 1px solid var(--border-color); border-radius: 6px; height: 120px; overflow-y: auto; padding: 8px; font-size: 0.75rem; display: flex; flex-direction: column; gap: 4px;">
+                  <div><strong>Clara:</strong> Hey! Let's check the mitosis stages on the whiteboard.</div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 6px; margin-top: 12px;">
+                <input type="text" id="room-input" class="form-control" style="font-size: 0.8rem;" placeholder="Type message...">
+                <button class="btn btn-blue" style="padding: 8px 12px; font-size: 0.8rem;" onclick="postText()">Send</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo">Disha For Success</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Empowering students worldwide with highly personalized, AI-driven study tools and collaborative learning pathways.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Core Tools</h4>
+        <ul>
+          <li><a href="chatbot.html">AI Doubt Solver</a></li>
+          <li><a href="paths.html">Learning Paths</a></li>
+          <li><a href="quiz.html">AI Quiz Generator</a></li>
+          <li><a href="summarizer.html">Note Summarizer</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="features.html">All Features</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Disha For Success. Built for the modern student.</span>
+      <span>Privacy Policy • Terms of Service</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const cv = document.getElementById('wb-el');
+    const cx = cv.getContext('2d');
+    let activelyDrawing = false;
+
+    function resizeCv() {
+      const rect = cv.parentElement.getBoundingClientRect();
+      cv.width = rect.width;
+      cv.height = rect.height - 45;
+    }
+    window.addEventListener('resize', resizeCv);
+    setTimeout(resizeCv, 100);
+
+    cv.addEventListener('mousedown', (e) => {
+      activelyDrawing = true;
+      sketch(e);
+    });
+    cv.addEventListener('mousemove', sketch);
+    cv.addEventListener('mouseup', () => {
+      activelyDrawing = false;
+      cx.beginPath();
+    });
+
+    function sketch(e) {
+      if(!activelyDrawing) return;
+      const rect = cv.getBoundingClientRect();
+      cx.lineWidth = 3;
+      cx.lineCap = 'round';
+      cx.strokeStyle = document.getElementById('draw-c').value;
+
+      cx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      cx.stroke();
+      cx.beginPath();
+      cx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+
+    function wipeWb() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+    }
+
+    function postText() {
+      const field = document.getElementById('room-input');
+      const val = field.value.trim();
+      if(!val) return;
+
+      const chat = document.getElementById('collab-chat-box');
+      const row = document.createElement('div');
+      row.innerHTML = `<strong>You:</strong> ${val}`;
+      chat.appendChild(row);
+      field.value = '';
+      chat.scrollTop = chat.scrollHeight;
+
+      setTimeout(() => {
+        const row2 = document.createElement('div');
+        row2.innerHTML = `<strong>Liam:</strong> Understood!`;
+        chat.appendChild(row2);
+        chat.scrollTop = chat.scrollHeight;
+      }, 1000);
+    }
+
+    let pSeconds = 1500;
+    let pTimer = null;
+    function runPomo() {
+      if(pTimer) {
+        clearInterval(pTimer);
+        pTimer = null;
+      } else {
+        pTimer = setInterval(() => {
+          if(pSeconds <= 0) {
+            clearInterval(pTimer);
+            alert("Focus session complete!");
+            triggerConfetti();
+            pSeconds = 1500;
+            return;
+          }
+          pSeconds--;
+          let m = Math.floor(pSeconds / 60);
+          let s = pSeconds % 60;
+          document.getElementById('pomodoro-time').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
